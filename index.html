@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda - Data Kampus</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed 40%, #db2777 75%, #ea580c);
+      min-height: 100vh;
+      padding: 48px 16px 32px;
+      color: #1f2937;
+    }
+
+    .container { max-width: 960px; margin: 0 auto; }
+
+    header { text-align: center; color: #fff; margin-bottom: 36px; }
+    header .logo { font-size: 3.5rem; margin-bottom: 8px; }
+    header h1 { font-size: 2.4rem; margin-bottom: 10px; }
+    header p { opacity: .9; max-width: 560px; margin: 0 auto; line-height: 1.6; }
+
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .menu-card {
+      display: block;
+      background: #fff;
+      border-radius: 18px;
+      padding: 28px 24px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 10px 30px rgba(0,0,0,.2);
+      transition: transform .2s, box-shadow .2s;
+      border-top: 6px solid var(--warna);
+    }
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,.3);
+    }
+    .menu-card .icon { font-size: 2.6rem; margin-bottom: 12px; }
+    .menu-card h2 { font-size: 1.2rem; margin-bottom: 8px; color: var(--warna); }
+    .menu-card p { font-size: .9rem; color: #6b7280; line-height: 1.5; margin-bottom: 16px; }
+    .menu-card .go { font-weight: 600; font-size: .9rem; color: var(--warna); }
+
+    .mhs   { --warna: #4f46e5; }
+    .dosen { --warna: #0f766e; }
+    .tendik{ --warna: #e11d48; }
+
+    .info {
+      background: rgba(255,255,255,.15);
+      color: #fff;
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-top: 28px;
+      text-align: center;
+      font-size: .9rem;
+      line-height: 1.6;
+    }
+    .info strong { display: block; font-size: 1.6rem; margin-bottom: 2px; }
+
+    footer { text-align: center; color: #fff; opacity: .8; font-size: .85rem; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <div class="logo">🏫</div>
+      <h1>Sistem Data Kampus</h1>
+      <p>Selamat datang! Pilih salah satu menu di bawah untuk melihat dan mengelola data. Proyek ini dibuat untuk latihan Git &amp; GitHub.</p>
+    </header>
+
+    <div class="menu">
+      <a href="datamahasiswa.html" class="menu-card mhs">
+        <div class="icon">🎓</div>
+        <h2>Data Mahasiswa</h2>
+        <p>Lihat daftar mahasiswa beserta NIM, jurusan, dan IPK.</p>
+        <span class="go">Buka halaman →</span>
+      </a>
+
+      <a href="datadosen.html" class="menu-card dosen">
+        <div class="icon">👨‍🏫</div>
+        <h2>Data Dosen</h2>
+        <p>Lihat daftar dosen beserta NIDN, prodi, dan jabatan fungsional.</p>
+        <span class="go">Buka halaman →</span>
+      </a>
+
+      <a href="tenagapendidik.html" class="menu-card tendik">
+        <div class="icon">🧑‍💼</div>
+        <h2>Tenaga Pendidik</h2>
+        <p>Lihat daftar tenaga kependidikan, unit kerja, dan status.</p>
+        <span class="go">Buka halaman →</span>
+      </a>
+    </div>
+
+    <div class="info">
+      <strong id="jam">--:--:--</strong>
+      <span id="tanggal">Memuat tanggal...</span>
+    </div>
+
+    <footer>Dibuat untuk latihan Git &amp; GitHub 🚀</footer>
+  </div>
+
+  <script>
+    function updateWaktu() {
+      const sekarang = new Date();
+      document.getElementById("jam").textContent =
+        sekarang.toLocaleTimeString("id-ID");
+      document.getElementById("tanggal").textContent =
+        sekarang.toLocaleDateString("id-ID", {
+          weekday: "long", day: "numeric", month: "long", year: "numeric"
+        });
+    }
+    updateWaktu();
+    setInterval(updateWaktu, 1000);
+  </script>
+</body>
+</html>
